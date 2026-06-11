@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Projeto Agrinho 2026: AgroEquilíbrio, um simulador educativo sobre escolhas de consumo, campo, cidade e sustentabilidade." />
+  <title>AgroEquilíbrio | Agrinho 2026</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <main id="app">
+
+    <section id="hero-section" class="screen screen-active hero-screen" aria-labelledby="hero-title">
+      <div class="decor decor-1" aria-hidden="true"></div>
+      <div class="decor decor-2" aria-hidden="true"></div>
+
+      <div class="hero-card">
+        <p class="tag">Agrinho 2026 • 1º ano do Ensino Médio</p>
+
+        <div class="hero-illustration" aria-hidden="true">
+          <span class="sun">☀️</span>
+          <span class="field">🌱</span>
+          <span class="cow">🐄</span>
+          <span class="bee">🐝</span>
+          <span class="city">🏫</span>
+        </div>
+
+        <h1 id="hero-title">AgroEquilíbrio</h1>
+
+        <p class="subtitle">
+          Do campo ao prato, cada escolha mexe com a água, o solo, o produtor, a cidade e o futuro.
+        </p>
+
+        <p class="theme-box">
+          <strong>Tema:</strong> Agro forte, futuro sustentável: equilíbrio entre produção e meio ambiente.
+        </p>
+
+        <div class="hero-buttons">
+          <button class="btn btn-primary" type="button" data-go="intro-section">
+            Vamos lá
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="intro-section" class="screen" aria-labelledby="intro-title">
+      <div class="panel two-columns">
+        <div>
+          <p class="tag">Antes do quiz</p>
+
+          <h2 id="intro-title">A cidade também decide o futuro do campo</h2>
+
+          <p>
+            Quando desperdiçamos comida, compramos sem pensar, ignoramos a origem dos alimentos
+            ou descartamos resíduos de qualquer jeito, a pressão chega lá na produção rural.
+          </p>
+
+          <p>
+            Este projeto mostra, de forma interativa, como hábitos do estudante e da comunidade
+            podem fortalecer um agro mais sustentável, com menos desperdício e mais respeito à água,
+            ao solo e à biodiversidade.
+          </p>
+
+          <p>
+            A ideia é mostrar que o agro não está separado da cidade. Cada escolha feita no mercado,
+            na escola, em casa ou na feira influencia a forma como os alimentos são produzidos,
+            transportados, consumidos e descartados.
+          </p>
+        </div>
+
+        <div class="info-grid">
+          <article class="mini-card">
+            <strong>🥛 Produção</strong>
+            <span>Valorizar alimentos regionais fortalece o produtor e movimenta a economia local.</span>
+          </article>
+
+          <article class="mini-card">
+            <strong>💧 Água</strong>
+            <span>Economizar água ajuda também a proteger a produção de alimentos.</span>
+          </article>
+
+          <article class="mini-card">
+            <strong>🌱 Solo</strong>
+            <span>Compostagem e menos desperdício ajudam a preservar a fertilidade do solo.</span>
+          </article>
+
+          <article class="mini-card">
+            <strong>🏙️ Cidade</strong>
+            <span>Consumo consciente aproxima campo e população, sem deixar o produtor carregando o piano sozinho.</span>
+          </article>
+        </div>
+
+        <div class="panel-actions full-line">
+          <button class="btn btn-primary" type="button" data-start-quiz>
+            Responder quiz
+          </button>
+
+          <button class="btn btn-ghost" type="button" data-go="hero-section">
+            Voltar
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz-section" class="screen" aria-labelledby="question-text">
+      <div class="quiz-wrap">
+        <header class="quiz-top">
+          <div>
+            <p id="progress-label">Pergunta 1 de 12</p>
+            <h2 id="question-text">Carregando pergunta...</h2>
+          </div>
+
+          <div class="progress-number" id="progress-pct">8%</div>
+        </header>
+
+        <div class="progress-track" aria-hidden="true">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+
+        <div class="question-card">
+          <div id="question-icon" class="question-icon" aria-hidden="true">🌱</div>
+
+          <p id="question-context" class="question-context"></p>
+
+          <div id="options-container" class="options-container"></div>
+
+          <div id="feedback-box" class="feedback-box" aria-live="polite"></div>
+
+          <div class="panel-actions">
+            <button id="back-question-btn" class="btn btn-ghost" type="button">
+              Voltar
+            </button>
+
+            <button id="next-btn" class="btn btn-primary" type="button" disabled>
+              Próximo
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="result-section" class="screen" aria-labelledby="result-title">
+      <div class="panel result-panel">
+        <p class="tag">Resultado do perfil</p>
+
+        <div id="result-emoji" class="result-emoji" aria-hidden="true">🌱</div>
+
+        <h2 id="result-title">Perfil</h2>
+
+        <p id="result-desc" class="result-desc"></p>
+
+        <div class="score-box">
+          <div class="score-row">
+            <span>Baixa pressão</span>
+            <span>Alta pressão</span>
+          </div>
+
+          <div class="progress-track result-track" aria-hidden="true">
+            <div id="result-bar" class="result-bar"></div>
+          </div>
+
+          <p id="result-score-text"></p>
+        </div>
+
+        <div id="equivalence-container" class="cards-3"></div>
+
+        <div class="panel-actions">
+          <button class="btn btn-warning" type="button" data-show-actions>
+            Ver plano de ação
+          </button>
+
+          <button class="btn btn-outline" type="button" data-go="simulator-section">
+            Simular decisões no campo
+          </button>
+
+          <button class="btn btn-ghost" type="button" data-reset>
+            Refazer
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="action-section" class="screen" aria-labelledby="action-title">
+      <div class="panel action-panel">
+        <p class="tag">Plano prático</p>
+
+        <h2 id="action-title">Plano AgroSustentável</h2>
+
+        <p id="action-subtitle" class="result-desc"></p>
+
+        <div id="action-cards" class="cards-2"></div>
+
+        <div class="mission-box">
+          <h3>🎯 Missão da turma</h3>
+
+          <p id="mission-text">
+            Escolham uma ação real para a escola: mapa do desperdício da merenda,
+            campanha da feira do produtor, horta escolar, compostagem ou coleta seletiva.
+          </p>
+        </div>
+
+        <div class="panel-actions">
+          <button class="btn btn-primary" type="button" data-go="simulator-section">
+            Abrir simulador
+          </button>
+
+          <button class="btn btn-ghost" type="button" data-go="result-section">
+            Voltar ao resultado
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulator-section" class="screen" aria-labelledby="sim-title">
+      <div class="panel simulator-panel">
+        <p class="tag">Mini-simulador campo-cidade</p>
+
+        <h2 id="sim-title">Produtor por um dia</h2>
+
+        <p class="sim-intro">
+          Tome decisões como produtor rural e observe o equilíbrio entre produção, lucro,
+          água, solo e biodiversidade. Aqui não tem botão mágico, infelizmente; até o trator sua frio. 🚜
+        </p>
+
+        <div class="sim-layout">
+          <div class="choices-box">
+            <h3>Escolha uma decisão</h3>
+            <div id="decision-buttons" class="decision-buttons"></div>
+          </div>
+
+          <div class="indicators-box">
+            <h3>Painel de indicadores</h3>
+            <div id="indicator-list" class="indicator-list"></div>
+          </div>
+        </div>
+
+        <div id="sim-feedback" class="sim-feedback" aria-live="polite">
+          Clique em uma decisão para ver o impacto.
+        </div>
+
+        <div class="panel-actions">
+          <button id="reset-sim-btn" class="btn btn-outline" type="button">
+            Reiniciar simulador
+          </button>
+
+          <button class="btn btn-primary" type="button" data-start-quiz>
+            Responder quiz
+          </button>
+
+          <button class="btn btn-ghost" type="button" data-go="hero-section">
+            Início
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>
